@@ -68,7 +68,7 @@ jobs:
       - name: Build development docs
         run: |
           ./gradlew javadoc
-          sphinx-build -M html tos5/docs/src tos5/build/docs -c . -D 'html_theme_options.announcement=This is documentation from an <strong>unreleased version</strong> still in development. Not for you? Switch to the <a href="/docs/latest/">latest stable version</a>.'
+          sphinx-build -M html tos5/docs/src tos5/build/docs -c tos5/docs -D 'html_theme_options.announcement=This is documentation from an <strong>unreleased version</strong> still in development. Not for you? Switch to the <a href="/docs/latest/">latest stable version</a>.'
           cp -rf tos5/build/docs/javadoc/* tos5/bulid/docs/html/javadoc
           mv tos5/build/docs/html ../site/docs/dev
           cp -f ../site/logos/logo.* ../site/docs/dev/_static 
