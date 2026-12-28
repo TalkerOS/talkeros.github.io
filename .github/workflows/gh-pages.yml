@@ -90,7 +90,7 @@ jobs:
         run: |
           ./gradlew javadoc
           pushd tos5/docs
-          sphinx-build -M html src ../build/docs -c .
+          sphinx-build -M html src ../build/docs -c . -D 'html_theme_options.announcement=TalkerOS 5 <strong>has not been released</strong> and is still in development, so this documentation may contain mistakes and/or not-yet-implemented features.'
           popd
           cp -rf tos5/build/docs/javadoc/* tos5/build/docs/html/javadoc
           mv kernel/build/docs/javadoc tos5/build/docs/html/javadoc/kernel
