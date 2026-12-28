@@ -20,15 +20,55 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout site repo
         uses: actions/checkout@v7
+        with:
+          path: site
+
+      - name: Checkout development branch
+        uses: actions/checkout@v7
+        with:
+          repository: 'TalkerOS/TalkerOS'
+          ref: 'main'
+          path: dev
+          token: ${{ secrets.TALKEROS_BOT_REPOS_READWRITE }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '>=3.14 <4'
+          #cache: 'pip'
+
+      - name: "Temporary Sphinx install" # until included in requirements.txt
+        run: pip install Sphinx==8.2.3
+
+      - name: Setup Sphinx
+        run: pip install -r dev/tos5/docs/requirements.txt
+
+      - name: Build development docs
+        run: sphinx-build -M html src ../../../site/docs/dev
+        working-directory: dev/tos5/docs
+
+      - name: Checkout latest branch
+        uses: actions/checkout@v7
+        with:
+          repository: 'TalkerOS/TalkerOS'
+          ref: 'main' # TODO: latest-release or something like that
+          path: latest
+          token: ${{ secrets.TALKEROS_BOT_REPOS_READWRITE }}
+
+      - name: Build latest release docs
+        run: sphinx-build -M html src ../../../site/docs/latest
+        working-directory: latest/tos5/docs
+
       - name: Setup Pages
         uses: actions/configure-pages@v6
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
           # Upload entire repository
-          path: '.'
+          path: './site'
     
   deploy:
     environment:
