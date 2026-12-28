@@ -46,7 +46,7 @@ jobs:
         run: pip install -r dev/tos5/docs/requirements.txt
 
       - name: Build development docs
-        run: sphinx-build -M html src ../../../site/docs/dev -c .
+        run: sphinx-build -M html src build -c . && mv build/html ../../../site/docs/dev
         working-directory: dev/tos5/docs
 
       - name: Checkout latest branch
@@ -58,7 +58,7 @@ jobs:
           token: ${{ secrets.TALKEROS_BOT_REPOS_READWRITE }}
 
       - name: Build latest release docs
-        run: sphinx-build -M html src ../../../site/docs/latest -c .
+        run: sphinx-build -M html src build -c . && mv build/html ../../../site/docs/latest
         working-directory: latest/tos5/docs
 
       - name: Setup Pages
