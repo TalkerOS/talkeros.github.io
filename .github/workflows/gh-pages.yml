@@ -46,7 +46,7 @@ jobs:
         run: pip install -r dev/tos5/docs/requirements.txt
 
       - name: Build development docs
-        run: sphinx-build -M html src build -c . && mv build/html ../../../site/docs/dev
+        run: sphinx-build -M html src build -c . -D 'html_theme_options.announcement=This is documentation from an <strong>unreleased version</strong> still in development. Not for you? Switch to the <a href="/docs/latest/">latest stable version</a>.' && mv build/html ../../../site/docs/dev
         working-directory: dev/tos5/docs
 
       - name: Checkout latest branch
