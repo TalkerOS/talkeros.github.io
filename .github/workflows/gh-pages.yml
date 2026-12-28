@@ -16,6 +16,9 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+env:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -33,6 +36,23 @@ jobs:
           path: dev
           token: ${{ secrets.TALKEROS_BOT_REPOS_READWRITE }}
 
+      - name: Java Setup
+        uses: actions/setup-java@v6.1.0
+        with:
+          distribution: 'temurin'
+          # NOTE: Gradle/Kotlin still doesn't support Java 27 yet.
+          #       Our buildSrc wants 25 to be available for this reason.
+          #       LAST in list becomes the default on the PATH
+          java-version: |
+            25
+            27
+
+      - name: Gradle Setup
+        uses: gradle/actions/setup-gradle@v6.4.0
+        with:
+          cache-disabled: true
+          cache-provider: 'basic' # free for private repos
+
       - name: Setup Python
         uses: actions/setup-python@v7
         with:
@@ -47,10 +67,12 @@ jobs:
 
       - name: Build development docs
         run: |
-          sphinx-build -M html src build -c . -D 'html_theme_options.announcement=This is documentation from an <strong>unreleased version</strong> still in development. Not for you? Switch to the <a href="/docs/latest/">latest stable version</a>.'
-          mv build/html ../../../site/docs/dev
-          cp -f ../../../site/logos/logo.* ../../../site/docs/dev/_static 
-        working-directory: dev/tos5/docs
+          ./gradlew javadoc
+          sphinx-build -M html tos5/docs/src tos5/build/docs -c . -D 'html_theme_options.announcement=This is documentation from an <strong>unreleased version</strong> still in development. Not for you? Switch to the <a href="/docs/latest/">latest stable version</a>.'
+          cp -rf tos5/build/docs/javadoc/* tos5/bulid/docs/html/javadoc
+          mv tos5/build/docs/html ../site/docs/dev
+          cp -f ../site/logos/logo.* ../site/docs/dev/_static 
+        working-directory: dev
 
       - name: Checkout latest branch
         uses: actions/checkout@v7
