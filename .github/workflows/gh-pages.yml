@@ -34,7 +34,7 @@ jobs:
           repository: 'TalkerOS/TalkerOS'
           ref: 'main'
           path: dev
-          token: ${{ secrets.TALKEROS_BOT_REPOS_READWRITE }}
+          token: ${{ secrets.TALKEROS_BOT_REPOS_READONLY }}
 
       - name: Java Setup
         uses: actions/setup-java@v6.1.0
@@ -59,8 +59,8 @@ jobs:
           python-version: '>=3.14 <4'
           #cache: 'pip'
 
-      - name: "Temporary Sphinx install" # until included in requirements.txt
-        run: pip install Sphinx==8.2.3
+      #- name: "Temporary Sphinx install" # until included in requirements.txt
+      #  run: pip install Sphinx==8.2.3
 
       - name: Setup Sphinx
         run: pip install -r dev/tos5/docs/requirements.txt
@@ -83,7 +83,7 @@ jobs:
           repository: 'TalkerOS/TalkerOS'
           ref: 'main' # TODO: latest-release or something like that
           path: latest
-          token: ${{ secrets.TALKEROS_BOT_REPOS_READWRITE }}
+          token: ${{ secrets.TALKEROS_BOT_REPOS_READONLY }}
 
       - name: Build latest release docs
         working-directory: latest
